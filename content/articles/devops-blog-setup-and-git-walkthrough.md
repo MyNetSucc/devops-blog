@@ -390,6 +390,88 @@ branch 'main' set up to track 'origin/main'.
 
 ---
 
+## 後續進展：GitHub Pages 正式上線與 Cua Driver 驗證
+
+### 步驟 3-1：啟用 GitHub Pages、排查 Linux 建置權限並驗證部落格上線
+
+- **步驟目的**：以已登入的 `MyNetSucc` 帳號透過 GitHub REST API 將 Pages 的 `build_type` 設為 `workflow`（GitHub Actions），排查首次建置失敗原因並確認公開部落格與文章頁均回傳 HTTP 200。
+- **實際執行的操作與指令**：
+  1. 呼叫 `PUT /repos/MyNetSucc/devops-blog/pages` 傳入 `{"build_type":"workflow"}`，並觸發 `deploy.yml`（Run #3）。
+  2. 讀取 Run #3（Job `151523860164`）日誌發現失敗原因為 Windows 提交的 `quartz/bootstrap-cli.mjs` 在 Linux runner 缺少 `+x` 執行權限，導致 `npx quartz build` 報錯 `sh: 1: quartz: Permission denied`（exit code 127）。
+  3. 修改 `.github/workflows/deploy.yml` 改為 `node --no-deprecation ./quartz/bootstrap-cli.mjs build` 後提交推送（Commit `58b4c58`），觸發 Run #4 並在部署完成後驗證線上網址：
+
+```powershell
+git add .github/workflows/deploy.yml
+git commit -m "fix: 以 node 直接執行 Quartz build 避免 Linux 權限錯誤"
+git push origin main
+```
+
+- **實際輸出與線上截圖**：
+
+```text
+PAGES_UPDATED=True
+PAGES_GET build_type=workflow html_url=https://mynetsucc.github.io/devops-blog/
+
+LATEST_RUN #4 id=49252409906 sha=58b4c58 status=completed conclusion=success
+  JOB name=build status=completed conclusion=success
+  JOB name=deploy status=completed conclusion=success
+
+URL=https://MyNetSucc.github.io/devops-blog/ | HTTP=200 | LEN=32602 | TITLE=DevOps 學習歷程與知識庫 | DevOps LLM Wiki
+URL=https://MyNetSucc.github.io/devops-blog/articles/devops-blog-setup-and-git-walkthrough | HTTP=200 | LEN=92446
+URL=https://MyNetSucc.github.io/devops-blog/assets/github-repo-home.png | HTTP=200 | LEN=144551
+```
+
+![[github-actions-green.png]]
+
+![[github-pages-live-home.png]]
+
+- **白話解釋這一步在做什麼**：把 GitHub Pages 的發佈開關切到 `GitHub Actions` 後，我們實戰解了一個很經典的跨平台（Windows → Linux）DevOps 小地雷：Windows 沒有檔案執行權限位元，所以改用 `node` 直接啟動建置腳本，立刻讓 Run #4 亮綠燈、30 秒內把整個繁中部落格（含關聯圖譜與反向連結）送上公開網址。
+
+---
+
+### 步驟 3-2：安裝 Cua Driver 本體、專案範圍 MCP 註冊與無害桌面驗證
+
+- **步驟目的**：僅安裝開源專案 `trycua/cua` 的 Cua Driver 本體（不裝 Cua Spaces App、不登入帳號、不設為全域或連接其他 Agent），以本專案專屬 MCP 接上 Antigravity，並以唯讀指令完成無害驗證。
+- **實際執行的操作與指令**：
+  1. 讀取官方安裝腳本 `https://cua.ai/driver/install.ps1` 與 `trycua/cua` GitHub Releases，確認穩定版本為 **`cua-driver 0.73.7`**（`cua-driver-rs-v0.73.7`）。
+  2. 為避免預設安裝腳本自動連接 Claude Code / Codex / Cursor 或建立開機排程，下載官方腳本後以隔離參數執行：
+
+```powershell
+$env:CUA_DRIVER_NO_CONNECT = "1"
+$env:CUA_DRIVER_NO_TEST = "1"
+powershell -NoProfile -ExecutionPolicy Bypass -File "<scratch>\cua-driver-install.ps1" -NoConnect -NoAutoStart -NoTest
+
+# 系統體檢與無害唯讀驗證（透過 cua-driver.exe mcp --direct 執行 initialize、get_screen_size、list_windows）
+cua-driver.exe doctor
+```
+
+  3. 於本專案 `.agents/plugins/cua-driver/` 建立 `plugin.json` 與 `mcp_config.json`（使用 `args: ["mcp", "--direct"]`，僅限本專案隨開隨用，且**不納入公開 Git Repo**）。
+- **實際輸出原文**：
+  *(註：此步驟於非互動終端驗證，且為避免在公開文章揭露個人桌面視窗細節，故貼上精簡後的實際驗證結果原文。)*
+
+```text
+==> verified cua-driver-rs-0.73.7-windows-x86_64.zip against SHA256SUMS
+==> verified the Authenticode signatures of the staged executables
+cua-driver 0.73.7
+
+[ok  ] binary: cua-driver 0.73.7 (x86_64-windows)
+[ok  ] interactive session: session 5 has an attached interactive desktop
+[ok  ] UI Automation: CoCreateInstance(CUIAutomation) succeeded
+[ok  ] EnumWindows visible: 15 windows
+
+# MCP stdio 握手與唯讀工具實測（EXIT=0）：
+serverInfo: { name: "cua-driver", version: "0.73.7" }
+get_screen_size -> Main display: 1920x1200 pixels @ 1.5x
+list_windows    -> Found 15 window(s) across 11 app(s); 14 on-screen
+
+# 隔離確認：
+AUTOSTART_TASK_EXISTS=False | SPACES_APP_EXISTS=False | GLOBAL_SKILL_EXISTS=False
+```
+
+- **白話解釋這一步在做什麼**：替本專案裝上可控的桌面自動化驅動（Cua Driver 0.73.7），同時嚴守安全邊界——只裝核心驅動、不註冊全域、不開背景常駐、不進公開 Repo，並用「讀螢幕解析度與視窗清單」這類完全不會動到任何檔案或帳號的唯讀呼叫確認連線正常。
+
+---
+
 ## 相關閱讀
 
 - [[welcome-to-llm-wiki|開始使用 Obsidian + LLM Wiki + Quartz 部落格]]
