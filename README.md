@@ -37,7 +37,7 @@ DevOps/
 ### 1. 開啟 Vault（只需做一次）
 1. 啟動電腦裡的 **Obsidian**。
 2. 選擇 **「開啟資料夾作為保管庫（Open folder as vault）」**。
-3. 選擇 **`C:\Users\TMP-214\Downloads\DevOps\content`**（注意是裡面的 `content` 資料夾，不是外層 `DevOps`！這樣左側檔案樹完全不會出現程式碼雜檔）。
+3. 選擇 **`C:\Users\you\Downloads\DevOps\content`**（注意`you`是你的帳號，而裡面的 `content` 資料夾，不是外層 `DevOps`！這樣左側檔案樹完全不會出現程式碼雜檔）。
 
 ### 2. 介面已預先幫你設定好的功能
 - **新增筆記（`Ctrl + N`）**：預設自動存在 `raw/` 私密草稿區，怎麼寫都不怕誤發佈。
