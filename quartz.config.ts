@@ -6,7 +6,7 @@ import * as Plugin from "./quartz/plugins"
  *
  * 【首次發佈前請確認以下兩項】
  * 1. pageTitle：修改為你的部落格名稱
- * 2. baseUrl：將 <your-github-username> 改為你的 GitHub 帳號名稱（不要加 https://）
+ * 2. baseUrl：目前設定為 MyNetSucc.github.io/devops-blog（不要加 https://）
  *
  * 完整設定說明：https://quartz.jzhao.xyz/configuration
  */
@@ -18,7 +18,7 @@ const config: QuartzConfig = {
     enablePopovers: true,
     analytics: null,
     locale: "zh-TW",
-    baseUrl: "<your-github-username>.github.io/ckc102-devops-blog",
+    baseUrl: "MyNetSucc.github.io/devops-blog",
     ignorePatterns: ["private", "raw", "templates", ".obsidian"],
     defaultDateType: "modified",
     theme: {
