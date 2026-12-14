@@ -9,3 +9,4 @@
 - **[INIT]** 初始化 DevOps 學習歷程部落格架構（Quartz v4 + Obsidian Vault 對齊 `content/` + GitHub Pages 自動部署）。
   - 建立規範文件：`WIKI_SCHEMA.md`、`AGENTS.md`、`wiki-log.md`
   - 建立起步內容：`content/index.md`、`content/articles/welcome-to-llm-wiki.md`、`content/wiki/llm-wiki.md`
+- **[PUBLISH]** 發佈實作紀錄文章 `content/articles/devops-blog-setup-and-git-walkthrough.md`（涵蓋主題一框架建置與主題二 Git 上傳實戰），附 6 張 GitHub 實際頁面截圖於 `content/assets/`，並更新 `content/index.md` 總目錄。

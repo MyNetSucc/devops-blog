@@ -24,6 +24,7 @@ aliases:
 ## 部落格文章（Articles）
 
 - [[welcome-to-llm-wiki|開始使用 Obsidian + LLM Wiki + Quartz 部落格]] — 本部落格的寫作、本地審查與自動發佈流程總覽。
+- [[devops-blog-setup-and-git-walkthrough|從零建置 DevOps 部落格框架與 Git 上傳實戰紀錄]] — 主題一（框架建置）與主題二（Git 指令實戰）的完整步驟、實際輸出與 GitHub 畫面紀錄。
 
 ---
 
