@@ -1,0 +1,11 @@
+{
+  "useMarkdownLinks": false,
+  "newLinkFormat": "shortest",
+  "attachmentFolderPath": "./assets",
+  "newFileLocation": "folder",
+  "newFileFolderPath": "raw",
+  "userIgnoreFilters": [
+    "templates/"
+  ],
+  "showUnsupportedFiles": false
+}

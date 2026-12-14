@@ -1,0 +1,21 @@
+# Quartz 建置與 Node 暫存檔
+node_modules/
+public/
+.quartz-cache/
+*.log
+
+# 本機私密草稿區（包含 content/raw/assets/ 截圖），只保留 README.md
+content/raw/*
+!content/raw/README.md
+
+# Obsidian 個人視窗狀態與本機快取（保留 app.json / core-plugins.json / templates.json）
+content/.obsidian/workspace.json
+content/.obsidian/workspace-mobile.json
+content/.obsidian/cache
+
+# 個人本機暫存 / 實驗資料夾與作業系統雜檔
+/DevOps/
+.superpowers/
+.DS_Store
+Thumbs.db
+desktop.ini
