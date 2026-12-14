@@ -11,3 +11,4 @@
   - 建立起步內容：`content/index.md`、`content/articles/welcome-to-llm-wiki.md`、`content/wiki/llm-wiki.md`
 - **[PUBLISH]** 發佈實作紀錄文章 `content/articles/devops-blog-setup-and-git-walkthrough.md`（涵蓋主題一框架建置與主題二 Git 上傳實戰），附 6 張 GitHub 實際頁面截圖於 `content/assets/`，並更新 `content/index.md` 總目錄。
 - **[PUBLISH]** 更新 `content/articles/devops-blog-setup-and-git-walkthrough.md`，補寫 GitHub Pages 正式上線（含 `deploy.yml` 跨平台權限修復 `58b4c58` 與 Run #4 綠燈截圖 `github-actions-green.png`、`github-pages-live-home.png`）及 Cua Driver `0.73.7` 專案範圍 MCP 安裝與唯讀驗證紀錄。
+- **[LINT]** 全站內容與部署優化：核對 `.github/workflows/deploy.yml`（含 `push`、`workflow_dispatch`、`concurrency` 與最小權限）；補齊 `devops-blog-setup-and-git-walkthrough.md` 全部 8 張截圖的繁體中文 `alt` 替代文字與摘要；於 `welcome-to-llm-wiki.md` 與 `llm-wiki.md` 補上雙向引用；更新 `content/index.md` 標籤與導覽連結及 `quartz.layout.ts` 頁尾 GitHub Repo 連結；通過 `wiki-lint.ps1` 零錯誤零警告檢查。

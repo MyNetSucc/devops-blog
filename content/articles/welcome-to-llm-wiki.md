@@ -26,12 +26,13 @@ aliases:
 
 ## 日常寫作四步驟
 
-1. **隨手寫草稿**：在 Obsidian 的 `raw/` 資料夾（本機專用，不會進 Git）寫下想法、學習紀錄或貼上截圖。
-2. **請 AI 收錄（Ingest）**：請 AI 依規則整理成英文小寫檔名放進 `articles/`，補齊 Frontmatter、標籤與出站引用，此時先保持 `draft: true`。
+1. **隨手寫草稿**：在 Obsidian 的 `content/raw/` 資料夾（本機專用，不會進 Git）寫下想法、學習紀錄或貼上截圖。
+2. **請 AI 收錄（Ingest）**：請 AI 依規則整理成英文小寫檔名放進 `content/articles/`，補齊 Frontmatter、標籤與出站引用，此時先保持 `draft: true`。
 3. **在 Obsidian 重新審查**：打開文章與右側 Graph View 檢查邏輯與引用，並執行 `.\scripts\wiki-lint.ps1` 確認無斷鏈或違規。
-4. **發佈上線（Publish & Push）**：確認無誤後改為 `draft: false`（並更新 [[index|首頁總目錄]]），執行 `git push` 即由 GitHub Actions 自動發佈。
+4. **發佈上線（Publish & Push）**：確認無誤後改為 `draft: false`（並更新 [[index|首頁總目錄]]），執行 `git push` 即由 GitHub Actions 自動發佈。完整實戰案例可參考 [[devops-blog-setup-and-git-walkthrough|從零建置 DevOps 部落格框架與 Git 上傳實戰紀錄]]。
 
 ## 相關閱讀
 
+- [[devops-blog-setup-and-git-walkthrough|從零建置 DevOps 部落格框架與 Git 上傳實戰紀錄]]
 - [[llm-wiki|LLM Wiki 知識庫工作流]]
 - [[index|首頁總目錄]]

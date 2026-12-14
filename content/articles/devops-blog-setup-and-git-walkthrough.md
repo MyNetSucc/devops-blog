@@ -1,6 +1,6 @@
 ---
 title: "從零建置 DevOps 部落格框架與 Git 上傳實戰紀錄"
-description: "依實際執行紀錄完整整理主題一（Quartz v4、Obsidian Vault、LLM Wiki、wiki-lint、README）與主題二（Git init/add/commit/remote/push 與 GitHub 檢查）的每一步指令、輸出與白話解析"
+description: "依實際執行紀錄完整整理主題一（Quartz v4、Obsidian Vault、LLM Wiki、wiki-lint、README）、主題二（Git init/add/commit/remote/push 與 GitHub 檢查），以及 GitHub Pages 排錯上線與 Cua Driver 驗證的每一步指令、輸出與白話解析"
 date: 2026-12-14
 updated: 2026-12-14
 type: article
@@ -16,10 +16,11 @@ aliases:
   - "部落格建置與 Git 上傳紀錄"
 ---
 
-這篇文章完整記錄了我在 Windows 環境（`C:\Users\TMP-214\Downloads\DevOps`）從零搭建個人技術部落格的真實歷程。全文分為兩大主題：
+這篇文章完整記錄了我在 Windows 環境從零搭建個人技術部落格的真實歷程（整體設計概念亦可先參考 [[welcome-to-llm-wiki|開始使用 Obsidian + LLM Wiki + Quartz 部落格]]）。全文涵蓋三個階段：
 
 - **主題一（框架建置）**：建立 Quartz v4 靜態網站骨架、對齊 `content/` 的 Obsidian Vault、[[llm-wiki|LLM Wiki 知識庫工作流]] 規範、純 PowerShell 本地體檢腳本與中文操作手冊。
 - **主題二（Git 使用指令概念）**：依課堂流程實際操作 `git init`、`.gitignore`、`git add`、`git commit`、`git remote add`、`git push`，並到 GitHub 網頁逐項確認結果。
+- **後續進展（上線排錯與桌面驅動驗證）**：啟用 GitHub Pages、排查 Linux 建置權限錯誤使 Actions 亮綠燈，並以專案範圍完成 Cua Driver 唯讀驗證。
 
 > **紀錄原則說明**：本文所有指令、Commit Hash 與截圖皆來自本專案的真實執行結果；無法以 GUI 視窗截圖的非互動終端機步驟，均改貼實際終端輸出原文並註明原因，不使用示意圖冒充截圖。
 
@@ -57,7 +58,7 @@ Test-Path "...\quartz\i18n\locales\zh-TW.ts" -> True
 
 *(註：上述環境檢查於非互動終端執行，無獨立視窗畫面可擷取，故改貼實際輸出摘要；完整匯入並推送後的專案骨架可見下方 GitHub 實拍截圖。)*
 
-![[github-repo-home.png]]
+![[github-repo-home.png|GitHub Repo 首頁截圖，顯示 Quartz v4 專案骨架與主要目錄結構]]
 
 - **白話解釋這一步在做什麼**：就像蓋房子前先清點工具箱，再把「把 Markdown 筆記轉成網站」的現成鋼骨（Quartz v4）搬進資料夾，設定好繁體中文與自動過濾草稿（`RemoveDrafts`），同時裝好「自動發佈輸送帶（`.github/workflows/deploy.yml`）」，讓之後每次推上 GitHub 都能自動編譯網頁。
 
@@ -92,9 +93,9 @@ OBSIDIAN_CONFIG_OK: graph=True, backlink=True, templates=True
 
 *(註：本機指令於非互動終端執行，故貼上實際驗證輸出原文；以下為實際推送後在 GitHub 檢視 `content/` 與 `content/raw/` 的真實截圖。)*
 
-![[github-content-folder.png]]
+![[github-content-folder.png|GitHub content 目錄截圖，顯示與 Obsidian Vault 對齊的資料夾配置]]
 
-![[github-raw-privacy.png]]
+![[github-raw-privacy.png|GitHub content/raw 目錄截圖，實證僅上傳 README.md 而私密草稿不外流]]
 
 - **白話解釋這一步在做什麼**：這一步是幫你把「書房（Obsidian）」佈置到一打開就順手——把 Vault 設在 `content/` 讓左側欄只看得到文章；把貼圖設成 `./assets` 讓草稿截圖自然落進 `raw/assets/` 不會外流；把新筆記預設落點設成 `raw/` 不怕手滑發佈；同時準備好 `article.md` 與 `concept.md` 兩張範本，寫新文按一下就能帶入標準檔頭。
 
@@ -188,7 +189,7 @@ Test Summary: 9 passed, 0 failed
 - **實際執行的操作**：建立 `C:\Users\TMP-214\Downloads\DevOps\README.md` 並納入首次 Git 提交。
 - **實際 GitHub 網頁截圖**：
 
-![[github-readme-view.png]]
+![[github-readme-view.png|GitHub README.md 實際渲染畫面，顯示專案目錄與操作手冊]]
 
 - **白話解釋這一步在做什麼**：就像交屋時附上的「住戶使用手冊」，之後忘記怎麼開 Obsidian、怎麼下指令給 AI 或怎麼開 GitHub Pages 時，打開 Repo 首頁就看得到。
 
@@ -380,9 +381,9 @@ branch 'main' set up to track 'origin/main'.
   - 自動部署：`https://github.com/MyNetSucc/devops-blog/actions`
 - **實際 GitHub 網頁截圖**：
 
-![[github-commits-main.png]]
+![[github-commits-main.png|GitHub main 分支 Commits 提交紀錄截圖，列出初始框架與 baseUrl 更新]]
 
-![[github-actions.png]]
+![[github-actions.png|GitHub Actions 首次觸發紀錄截圖，顯示 Pages 尚未啟用前的執行狀態]]
 
 - **白話解釋這一步在做什麼**：從截圖可以清楚看到：
   1. `05ff81c` 與 `82e800e` 兩筆提交都已順利出現在 GitHub 的 `main` 分支上。
@@ -421,9 +422,9 @@ URL=https://MyNetSucc.github.io/devops-blog/articles/devops-blog-setup-and-git-w
 URL=https://MyNetSucc.github.io/devops-blog/assets/github-repo-home.png | HTTP=200 | LEN=144551
 ```
 
-![[github-actions-green.png]]
+![[github-actions-green.png|GitHub Actions 部署成功截圖，顯示修正權限後轉為綠燈通過]]
 
-![[github-pages-live-home.png]]
+![[github-pages-live-home.png|GitHub Pages 公開部落格首頁截圖，顯示繁體中文導覽與右側關係圖譜]]
 
 - **白話解釋這一步在做什麼**：把 GitHub Pages 的發佈開關切到 `GitHub Actions` 後，我們實戰解了一個很經典的跨平台（Windows → Linux）DevOps 小地雷：Windows 沒有檔案執行權限位元，所以改用 `node` 直接啟動建置腳本，立刻讓 Run #4 亮綠燈、30 秒內把整個繁中部落格（含關聯圖譜與反向連結）送上公開網址。
 

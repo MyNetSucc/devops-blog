@@ -6,6 +6,7 @@ updated: 2026-12-14
 type: moc
 tags:
   - ai/llm-wiki
+  - devops/ci-cd
   - devops/github-pages
   - tools/obsidian
   - tools/quartz
@@ -24,7 +25,7 @@ aliases:
 ## 部落格文章（Articles）
 
 - [[welcome-to-llm-wiki|開始使用 Obsidian + LLM Wiki + Quartz 部落格]] — 本部落格的寫作、本地審查與自動發佈流程總覽。
-- [[devops-blog-setup-and-git-walkthrough|從零建置 DevOps 部落格框架與 Git 上傳實戰紀錄]] — 主題一（框架建置）與主題二（Git 指令實戰）的完整步驟、實際輸出與 GitHub 畫面紀錄。
+- [[devops-blog-setup-and-git-walkthrough|從零建置 DevOps 部落格框架與 Git 上傳實戰紀錄]] — 主題一（框架建置）、主題二（Git 指令實戰）以及 GitHub Pages 排錯上線與 Cua Driver 驗證的完整實作紀錄。
 
 ---
 
@@ -39,3 +40,4 @@ aliases:
 - 使用左側 **檔案導覽（Explorer）** 或 **搜尋列** 快速找文章。
 - 使用右側 **關聯圖譜（Graph View）** 與 **反向連結（Backlinks）** 瀏覽概念之間的脈絡。
 - 點擊文章上方的 **標籤（Tags）** 查看同一主題的系列文章。
+- 檢視本部落格完整原始碼與 GitHub Actions 部署紀錄：[MyNetSucc/devops-blog](https://github.com/MyNetSucc/devops-blog)。

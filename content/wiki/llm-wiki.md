@@ -33,4 +33,5 @@ aliases:
 ## 相關文章與概念
 
 - [[welcome-to-llm-wiki|開始使用 Obsidian + LLM Wiki + Quartz 部落格]]
+- [[devops-blog-setup-and-git-walkthrough|從零建置 DevOps 部落格框架與 Git 上傳實戰紀錄]]
 - [[index|首頁總目錄]]
