@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - main
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
@@ -41,8 +44,22 @@ jobs:
         with:
           path: public
 
-  deploy:
+  test:
     needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: 每篇已發佈文章都要有 title 和 date
+        run: |
+          find content -name '*.md' -not -path 'content/raw/*' -not -path 'content/templates/*' | while read -r f; do
+            grep -q '^title:' "$f" || { echo "缺 title：$f"; exit 1; }
+            grep -q '^date:' "$f" || { echo "缺 date：$f"; exit 1; }
+          done
+
+  deploy:
+    needs: test
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
