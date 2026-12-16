@@ -16,3 +16,5 @@
 ## 2026-12-16
 
 - **[PUBLISH]** 補齊課程 4-1（`.github/workflows/deploy.yml` 加入 `test` 站檢查 `title`/`date` 並串接 `deploy: needs: test`）與 5-1（以 `update-about` 分支新增 `content/articles/about-me.md` 並更新 `content/index.md`，透過 GitHub PR 審查合併上線）。
+
+- **[PUBLISH]** 發佈學習紀錄文章 `content/articles/hands-on-devops-course-1-1-to-6-2.md`（記錄 2026-12-16 於 `C:\study-blog`、`MyNetSucc/study-blog` 與 `MyNetSucc/team-blog-directory` 手打完成 1-1～6-2 全部 104 動作的歷程、排錯與觀念，不含任何敏感原文），同步更新 `content/index.md` 總目錄並通過 `wiki-lint.ps1` 檢查。

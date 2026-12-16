@@ -27,6 +27,7 @@ aliases:
 - [[welcome-to-llm-wiki|開始使用 Obsidian + LLM Wiki + Quartz 部落格]] — 本部落格的寫作、本地審查與自動發佈流程總覽。
 - [[devops-blog-setup-and-git-walkthrough|從零建置 DevOps 部落格框架與 Git 上傳實戰紀錄]] — 主題一（框架建置）、主題二（Git 指令實戰）以及 GitHub Pages 排錯上線與 Cua Driver 驗證的完整實作紀錄。
 - [[about-me|關於我：雲端與 DevOps 學習筆記]] — 個人雲端學習方向與透過 Branch + PR 流程安全更新部落格的實作頁面。
+- [[hands-on-devops-course-1-1-to-6-2|DevOps 手打實作全紀錄（1-1～6-2）：從 Git 版控、CI/CD 到小組 PR 與衝突解決]] — 2026-12-16 親手完成 1-1 至 6-2（動作 01～104）的完整實作歷程、YAML 縮排排錯、敏感檔案資安觀念與小組解衝突心得。
 
 ---
 
