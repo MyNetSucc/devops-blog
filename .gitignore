@@ -8,14 +8,15 @@ public/
 content/raw/*
 !content/raw/README.md
 
-# Obsidian 個人視窗狀態與本機快取（保留 app.json / core-plugins.json / templates.json）
-content/.obsidian/workspace.json
-content/.obsidian/workspace-mobile.json
-content/.obsidian/cache
+# Obsidian 本機設定與視窗狀態（完全不進 Git）
+content/.obsidian/
 
-# 個人本機暫存 / 實驗資料夾與作業系統雜檔
-/DevOps/
+# 內部規劃文件與本機 AI 工具、暫存資料夾、根目錄作業 PDF 與作業系統雜檔
+docs/superpowers/
+.agents/
 .superpowers/
+/*.pdf
+/DevOps/
 .DS_Store
 Thumbs.db
 desktop.ini
