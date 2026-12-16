@@ -2,7 +2,7 @@
 title: "DevOps 學習歷程與知識庫"
 description: "以 Obsidian + LLM Wiki + Quartz v4 打造的個人 DevOps 學習歷程部落格與常青知識圖譜"
 date: 2026-12-14
-updated: 2026-12-14
+updated: 2026-12-16
 type: moc
 tags:
   - ai/llm-wiki
@@ -26,6 +26,7 @@ aliases:
 
 - [[welcome-to-llm-wiki|開始使用 Obsidian + LLM Wiki + Quartz 部落格]] — 本部落格的寫作、本地審查與自動發佈流程總覽。
 - [[devops-blog-setup-and-git-walkthrough|從零建置 DevOps 部落格框架與 Git 上傳實戰紀錄]] — 主題一（框架建置）、主題二（Git 指令實戰）以及 GitHub Pages 排錯上線與 Cua Driver 驗證的完整實作紀錄。
+- [[about-me|關於我：雲端與 DevOps 學習筆記]] — 個人雲端學習方向與透過 Branch + PR 流程安全更新部落格的實作頁面。
 
 ---
 
